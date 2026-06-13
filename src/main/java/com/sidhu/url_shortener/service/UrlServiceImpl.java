@@ -8,6 +8,9 @@ import org.springframework.stereotype.Service;
 import com.sidhu.url_shortener.dao.UrlRepository;
 import com.sidhu.url_shortener.model.UrlMapping;
 import com.sidhu.url_shortener.util.ShortCodeGenerator;
+import com.sidhu.url_shortener.exception.DomainResolvable_exception;
+import com.sidhu.url_shortener.exception.Invalidurl_exception;
+import com.sidhu.url_shortener.exception.SelfDomain_exception;
 import com.sidhu.url_shortener.exception.ShortCodeNotFoundException;
 import com.sidhu.url_shortener.util.UrlValidator;
 @Service
@@ -19,16 +22,16 @@ public class UrlServiceImpl implements UrlService{
 		// TODO Auto-generated method stub
 		System.out.println("Received URL : " + originalUrl);
 		if (!UrlValidator.isValidUrl(originalUrl)) {
-		    throw new RuntimeException("Invalid URL");
+		    throw new Invalidurl_exception("Invalid URL");
 		}
 		System.out.println("URL structure validation successful");
 		if (UrlValidator.isOwnDomain(originalUrl, "localhost")) {
-		    throw new RuntimeException("Cannot shorten application URL");
+		    throw new SelfDomain_exception("Cannot shorten application URL");
 		}
 		System.out.println("Self-domain validation successful");
 
 		if (!UrlValidator.isDomainResolvable(originalUrl)) {
-		    throw new RuntimeException("no domain exsits");
+		    throw new DomainResolvable_exception("no domain exsits");
 		}
 		System.out.println("domain exsists successful");
 		/*
